@@ -6,9 +6,7 @@
 
 ## 未翻譯字串
 
-- account-ui: 3
 - admin-ui: 25
-- theme-baselogin: 12
 
 ## [warn] weblate
 
