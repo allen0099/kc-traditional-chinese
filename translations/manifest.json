@@ -2,32 +2,32 @@
   "components": {
     "account-ui": {
       "name": "Account UI",
-      "filemask": "js/apps/account-ui/maven-resources-community/theme/keycloak.v3/account/messages/messages_*.properties",
-      "repo_file": "js/apps/account-ui/maven-resources-community/theme/keycloak.v3/account/messages/messages_zh_Hant.properties",
-      "translated_percent": 99.1,
-      "translated": 242,
-      "total": 244,
-      "last_change": "2026-11-09T10:05:35.316373+01:00",
+      "filemask": "js/apps/account-ui/maven-resources-community/theme/keycloak.v4/account/messages/messages_*.properties",
+      "repo_file": "js/apps/account-ui/maven-resources-community/theme/keycloak.v4/account/messages/messages_zh_Hant.properties",
+      "translated_percent": 98.8,
+      "translated": 254,
+      "total": 257,
+      "last_change": "2026-12-04T22:00:42.391002+01:00",
       "url": "https://hosted.weblate.org/translate/keycloak/account-ui/zh_Hant/"
     },
     "theme-baseemail": {
       "name": "Base E-mail templates",
       "filemask": "themes/src/main/resources-community/theme/base/email/messages/messages_*.properties",
       "repo_file": "themes/src/main/resources-community/theme/base/email/messages/messages_zh_Hant.properties",
-      "translated_percent": 100.0,
-      "translated": 73,
-      "total": 73,
-      "last_change": "2026-10-30T22:15:11.140513+01:00",
+      "translated_percent": 97.5,
+      "translated": 80,
+      "total": 82,
+      "last_change": "2026-12-07T03:08:57.429537+01:00",
       "url": "https://hosted.weblate.org/translate/keycloak/theme-baseemail/zh_Hant/"
     },
     "theme-baselogin": {
       "name": "Base Login theme",
       "filemask": "themes/src/main/resources-community/theme/base/login/messages/messages_*.properties",
       "repo_file": "themes/src/main/resources-community/theme/base/login/messages/messages_zh_Hant.properties",
-      "translated_percent": 100.0,
+      "translated_percent": 97.7,
       "translated": 525,
-      "total": 525,
-      "last_change": "2026-10-30T22:15:05.661176+01:00",
+      "total": 537,
+      "last_change": "2026-11-24T10:34:49.516094+01:00",
       "url": "https://hosted.weblate.org/translate/keycloak/theme-baselogin/zh_Hant/"
     },
     "theme-baseaccount": {
@@ -35,19 +35,19 @@
       "filemask": "themes/src/main/resources-community/theme/base/account/messages/messages_*.properties",
       "repo_file": "themes/src/main/resources-community/theme/base/account/messages/messages_zh_Hant.properties",
       "translated_percent": 100.0,
-      "translated": 385,
-      "total": 385,
-      "last_change": "2026-10-30T22:15:22.351429+01:00",
+      "translated": 379,
+      "total": 379,
+      "last_change": "2026-12-04T12:24:17.256603+01:00",
       "url": "https://hosted.weblate.org/translate/keycloak/theme-baseaccount/zh_Hant/"
     },
     "theme-baseadmin": {
       "name": "Admin backend",
       "filemask": "themes/src/main/resources-community/theme/base/admin/messages/messages_*.properties",
       "repo_file": "themes/src/main/resources-community/theme/base/admin/messages/messages_zh_Hant.properties",
-      "translated_percent": 94.4,
-      "translated": 118,
+      "translated_percent": 100.0,
+      "translated": 125,
       "total": 125,
-      "last_change": "2026-11-02T17:57:13.498111+01:00",
+      "last_change": "2026-11-19T01:29:24.157982+01:00",
       "url": "https://hosted.weblate.org/translate/keycloak/theme-baseadmin/zh_Hant/"
     },
     "admin-ui": {
@@ -55,11 +55,11 @@
       "filemask": "js/apps/admin-ui/maven-resources-community/theme/keycloak.v2/admin/messages/messages_*.properties",
       "repo_file": "js/apps/admin-ui/maven-resources-community/theme/keycloak.v2/admin/messages/messages_zh_Hant.properties",
       "translated_percent": 99.1,
-      "translated": 4249,
-      "total": 4286,
-      "last_change": "2026-11-11T14:02:09.283676+01:00",
+      "translated": 4287,
+      "total": 4323,
+      "last_change": "2026-12-04T12:22:42.281902+01:00",
       "url": "https://hosted.weblate.org/translate/keycloak/admin-ui/zh_Hant/"
     }
   },
-  "pulled_at": "2026-11-12T15:21:58+00:00"
+  "pulled_at": "2026-12-07T02:11:50+00:00"
 }

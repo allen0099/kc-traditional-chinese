@@ -1,1 +1,58 @@
-{}
+{
+  "admin-ui": {
+    "accessTokenSignatureAlgorithmHelp": {
+      "state": 11,
+      "previous_source": "JWA algorithm used for signing access tokens."
+    },
+    "allowedProtocolMapperTypesForClientAdministratorsHelp": {
+      "state": 11,
+      "previous_source": "Specifies the protocol mapper types that client administrators (users with permissions to manage clients, but without permissions to manage realm) are allowed to create, update, or delete. This restriction applies to protocol mappers on both clients and client scopes. If empty, client administrators cannot manage any protocol mappers."
+    },
+    "authorizationSignedResponseAlgHelp": {
+      "state": 11,
+      "previous_source": "JWA algorithm used for signing authorization response tokens when the response mode is jwt."
+    },
+    "clientAssertionSigningAlg": {
+      "state": 11,
+      "previous_source": "Client assertion signature algorithm"
+    },
+    "clientAssertionSigningAlgHelp": {
+      "state": 11,
+      "previous_source": "Signature algorithm to create JWT assertion as client authentication. In the case of JWT signed with private key or JWT signed with client secret, it is required. If no algorithm is specified, the following algorithm is adapted. RS256 is adapted in the case of JWT signed with private key. HS256 is adapted in the case of JWT signed with client secret."
+    },
+    "idTokenSignatureAlgorithmHelp": {
+      "state": 11,
+      "previous_source": "JWA algorithm used for signing ID tokens."
+    },
+    "multivaluedHelp": {
+      "state": 11,
+      "previous_source": "If this attribute supports multiple values. This setting is an indicator and does not enable any validation."
+    },
+    "requestObjectSignatureAlgorithmHelp": {
+      "state": 11,
+      "previous_source": "JWA algorithm, which the client needs to use when sending an OIDC request object specified by the 'request' or 'request_uri' parameters. If set to 'any', the Request object can be signed by any algorithm (including 'none')."
+    },
+    "subjectHelp": {
+      "state": 11,
+      "previous_source": "Subject DN in the Client Certificate issued for the client. When using a regular expression, you can use \"(.*?)(?:$)\" to match all kind of expressions."
+    },
+    "to": {
+      "state": 11,
+      "previous_source": "the attribute. For that, make sure to use any of the built-in validators to properly validate the size and the values."
+    },
+    "userInfoSignedResponseAlgorithmHelp": {
+      "state": 11,
+      "previous_source": "JWA algorithm used for signed User Info Endpoint response. If set to 'unsigned', User Info Response won't be signed and will be returned in application/json format."
+    }
+  },
+  "theme-baseemail": {
+    "executeActionsBody": {
+      "state": 11,
+      "previous_source": "Your administrator has just requested that you update your {2} account by performing the following action(s): {3}. Click on the link below to start this process.\n\n{0}\n\nThis link will expire within {4}.\n\nIf you are unaware that your administrator has requested this, just ignore this message and nothing will be changed."
+    },
+    "executeActionsBodyHtml": {
+      "state": 11,
+      "previous_source": "<p>Your administrator has just requested that you update your {2} account by performing the following action(s): {3}. Click on the link below to start this process.</p><p><a href=\"{0}\">Link to account update</a></p><p>This link will expire within {4}.</p><p>If you are unaware that your administrator has requested this, just ignore this message and nothing will be changed.</p>"
+    }
+  }
+}
