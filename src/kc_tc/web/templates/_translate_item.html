@@ -2,6 +2,7 @@
   <div class="prop-head">
     <span><b>{{ p.component }}</b> <code>{{ p.key }}</code></span>
     {% if need %}<span class="badge variant">{{ state_label }}</span>{% endif %}
+    {% if ext %}<span class="badge">{{ ext.author or "作者不明" }}</span><span class="badge">{{ ext.pulled }} 下載</span>{% endif %}
     {% if pending %}<span class="badge candidate">已修改，待上傳</span>{% endif %}
     {% if saved %}<span class="badge ok">已儲存</span>{% endif %}
     <span class="spacer"></span>
@@ -17,6 +18,8 @@
   <div class="en">{{ hl_en(p.en, hints | map(attribute="en") | list) if hints else p.en }}</div>
   {% endif %}
   {% if hints %}<div class="hints">{% for t in hints %}<span class="badge ok" title="{{ t.note }}">{{ t.en }} → {{ t.ok | join("／") }}</span>{% endfor %}</div>{% endif %}
+  {% if ext and ext.old %}{% set before, after = diff_html(ext.old, ext.new) %}
+  <div class="diff"><div class="before">{{ before }}</div><div class="after">{{ after }}</div></div>{% endif %}
   <textarea name="value" class="edit" rows="{{ [2, (p.en | length // 60) + 1] | max }}"
             hx-post="/translate/check" hx-trigger="input changed delay:500ms" hx-target="next .lint" hx-swap="innerHTML"
             hx-include="closest form"
@@ -26,5 +29,6 @@
   <div class="actions">
     {% if need_force %}<label><input type="checkbox" name="force" value="1"> 仍要儲存</label>{% endif %}
     <button type="submit" class="primary">{{ '更新' if saved else '儲存' }}</button>
+    {% if ext %}<button type="button" hx-post="/external/ack" hx-target="closest form" hx-swap="outerHTML">已看過</button>{% endif %}
   </div>
 </form>

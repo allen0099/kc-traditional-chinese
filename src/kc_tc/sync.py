@@ -3,11 +3,13 @@ from __future__ import annotations
 
 import json
 import threading
+import urllib.error
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
+from datetime import date
 
-from .common import (LANG, PROJECT, ROOT, TRANS_DIR, Conflict, api_list, api_request, components, load_baseline,
+from .common import (BASELINE_DIR, LANG, PROJECT, ROOT, TRANS_DIR, Conflict, api_list, api_request, components, load_baseline,
                      insert_value, load_needs_edit, load_values, parse_properties, save_baseline, save_needs_edit,
                      unescape, write_values, zh_path)
 
@@ -203,6 +205,61 @@ def approve(r: ReviewItem, value: str, token: str) -> None:
     r.remote = value
 
 
+# ---------------------------------------------------------------- 外部翻譯（不是從本地上傳、由 pull 帶進來的譯文）
+
+EXTERNAL = BASELINE_DIR / "external.json"
+_EXTERNAL_LOCK = threading.Lock()
+
+
+def load_external() -> dict[str, dict[str, dict]]:
+    """尚未看過的外部譯文：{組件: {key: {"old", "new", "author", "pulled"}}}。
+    基準已不是當時的譯文（之後又上傳或更新過、或 key 已移除）的略過。"""
+    data = json.loads(EXTERNAL.read_text(encoding="utf-8")) if EXTERNAL.exists() else {}
+    out = {}
+    for comp, items in data.items():
+        base = load_baseline(comp) or {}
+        if kept := {k: v for k, v in items.items() if base.get(k) == v["new"]}:
+            out[comp] = kept
+    return out
+
+
+def save_external(data: dict[str, dict[str, dict]]) -> None:
+    data = {c: dict(sorted(v.items())) for c, v in sorted(data.items()) if v}
+    EXTERNAL.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def record_external(component: str, updated: dict[str, tuple[str, str]], authors: dict[tuple[str, str], str]) -> None:
+    with _EXTERNAL_LOCK:
+        data = load_external()
+        data.setdefault(component, {}).update({
+            k: {"old": old, "new": new, "author": authors.get((k, new), ""), "pulled": date.today().isoformat()}
+            for k, (old, new) in updated.items()})
+        save_external(data)
+
+
+def ack_external(component: str = "", key: str = "") -> None:
+    """標為已看過；不指定 key 時全部清除。"""
+    with _EXTERNAL_LOCK:
+        data = load_external() if key else {}
+        data.get(component, {}).pop(key, None)
+        save_external(data)
+
+
+def fetch_authors(component: str, units: dict[str, dict], token: str | None) -> dict[tuple[str, str], str]:
+    """{(key, 譯文): Weblate 使用者名稱}。查不到就沒有：Weblate 重建組件後不保留逐條紀錄。"""
+    # ponytail: 只看最近 1000 筆變更，兩次 pull 之間超過這個量時較舊的會顯示作者不明
+    try:
+        data = json.loads(api_request(f"translations/{PROJECT}/{component}/{LANG}/changes/?page_size=1000", token))
+    except urllib.error.HTTPError:
+        return {}   # 作者只供參考，查詢失敗不影響 pull
+    keys = {u["url"]: k for k, u in units.items()}
+    out: dict[tuple[str, str], str] = {}
+    for c in data["results"]:   # 新的在前；2、5 是使用者修改、新增譯文
+        if c["action"] in (2, 5) and c["user"] and c["unit"] in keys:
+            out.setdefault((keys[c["unit"]], c["target"]), c["user"].rstrip("/").rsplit("/", 1)[-1])
+    return out
+
+
 # ---------------------------------------------------------------- pull 合併
 
 @dataclass
@@ -210,7 +267,7 @@ class MergeResult:
     kept: list[str]        # 保留本地修改（Weblate 沒動；含 Weblate 上仍未翻譯的新翻譯）
     conflicts: list[str]   # 雙方都改：保留本地值，基準維持舊值，上傳時會標為衝突
     dropped: list[str]     # Weblate 已沒有這個 key，本地修改捨棄
-    updated: int           # Weblate 端更新、直接套用的條數
+    updated: dict[str, tuple[str, str]]   # Weblate 端新增或更新、直接套用的譯文：{key: (舊值, 新值)}
 
 
 def merge_pull(component: str, remote_bytes: bytes) -> MergeResult:
@@ -220,7 +277,7 @@ def merge_pull(component: str, remote_bytes: bytes) -> MergeResult:
     local = load_values(path)
     path.write_bytes(remote_bytes)
     remote = load_values(path)
-    res = MergeResult([], [], [], 0)
+    res = MergeResult([], [], [], {})
 
     if base is None:   # 第一次：直接以 Weblate 為準
         save_baseline(component, remote)
@@ -251,7 +308,8 @@ def merge_pull(component: str, remote_bytes: bytes) -> MergeResult:
             reapply[key] = (rv, lv)
             new_base[key] = bv                # 維持舊基準，讓上傳時判為衝突
             res.conflicts.append(key)
-    res.updated = sum(1 for k, rv in remote.items() if rv != base.get(k, "") and local.get(k) == base.get(k, ""))
+    res.updated = {k: (base.get(k, ""), rv) for k, rv in remote.items()
+                   if rv != base.get(k, "") and local.get(k, "") == base.get(k, "")}
     if reapply:
         write_values(component, reapply, path)
     for key, lv in added.items():

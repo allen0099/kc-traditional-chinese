@@ -20,7 +20,7 @@ from datetime import datetime, timezone
 
 from .common import (GLOSSARY_COMPONENT, GLOSSARY_CSV, LANG, MANIFEST, PROJECT,
                     ROOT, TRANS_DIR, api_get, api_list, is_ignored, load_needs_edit, load_token, save_needs_edit)
-from .sync import fetch_units, merge_pull, needs_edit_of
+from .sync import fetch_authors, fetch_units, merge_pull, needs_edit_of, record_external
 
 XML_LANG = "{http://www.w3.org/XML/1998/namespace}lang"
 
@@ -66,7 +66,7 @@ def main(argv: list[str] | None = None) -> None:
             continue
         res = merge_pull(slug, api_get(f"translations/{PROJECT}/{slug}/{LANG}/file/", token))
         if res.updated:
-            print(f"  Weblate 更新 {res.updated} 條")
+            print(f"  外部新增或更新譯文 {len(res.updated)} 條（可在網頁的「外部翻譯」檢視）")
         if res.kept:
             print(f"  保留本地未上傳的修改 {len(res.kept)} 條")
         if res.conflicts:
@@ -74,7 +74,10 @@ def main(argv: list[str] | None = None) -> None:
                   + (" …" if len(res.conflicts) > 10 else ""))
         if res.dropped:
             print(f"  ⚠ Weblate 已移除，捨棄本地修改 {len(res.dropped)} 條：{', '.join(res.dropped[:10])}")
-        needs[slug] = needs_edit_of(fetch_units(slug, token))
+        units = fetch_units(slug, token)
+        if res.updated:
+            record_external(slug, res.updated, fetch_authors(slug, units, token))
+        needs[slug] = needs_edit_of(units)
         if needs[slug]:
             print(f"  需要編輯 {len(needs[slug])} 條（通常是英文原文改過）")
 

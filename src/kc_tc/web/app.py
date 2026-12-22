@@ -292,9 +292,11 @@ def item_ctx(p: Pair, value: str = "", old: str | None = None, **extra) -> dict:
     hints = [t for t in store.get().terms.values() if t.ok and t.matches(p.en)]
     hints.sort(key=lambda t: t.en.lower())
     ctx = {"p": p, "value": value, "old": old, "hints": hints, "issues": [], "saved": False, "error": "",
-           "need": None, "pending": False}
+           "need": None, "pending": False, "ext": sync.load_external().get(p.component, {}).get(p.key)}
+    base = (load_baseline(p.component) or {}).get(p.key, "")
+    if ctx["ext"]:
+        ctx["pending"] = (old if old is not None else value) != base
     if need := load_needs_edit().get(p.component, {}).get(p.key):
-        base = (load_baseline(p.component) or {}).get(p.key, "")
         ctx.update(need=need, state_label=sync.REMOTE_STATE_LABELS.get(need["state"], need["state"]),
                    pending=(old if old is not None else value) != base)
     return ctx | extra
@@ -336,6 +338,29 @@ def needs_edit_page(request: Request):
             if p := pairs.get(key):
                 items.append(item_ctx(p, p.zh or "", p.zh if p.zh is not None else None))
     return render(request, "needs_edit.html", items=items)
+
+
+@app.get("/external", response_class=HTMLResponse)
+def external_page(request: Request):
+    items = []
+    for comp, keys in sync.load_external().items():
+        pairs = {p.key: p for p in load_pairs([comp])}
+        for key in keys:
+            if p := pairs.get(key):
+                items.append(item_ctx(p, p.zh or "", p.zh, issues=lint_issues(p, p.zh) if p.zh else []))
+    return render(request, "external.html", items=items)
+
+
+@app.post("/external/ack", response_class=HTMLResponse)
+def external_ack(component: str = Form(...), key: str = Form(...)):
+    sync.ack_external(component, key)
+    return HTMLResponse("")   # 以空內容取代該條，從頁面移除
+
+
+@app.post("/external/ack-all")
+def external_ack_all():
+    sync.ack_external()
+    return HTMLResponse("", headers={"HX-Refresh": "true"})
 
 
 @app.post("/translate/check", response_class=HTMLResponse)

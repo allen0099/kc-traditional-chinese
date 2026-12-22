@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}外部翻譯{% endblock %}
+{% block main %}
+<div class="page">
+  <p class="hint">其他翻譯者在 Weblate 上新增或修改的譯文（含已核可的），由 <code>kc-tc pull</code> 比對上次同步的內容記錄；您自己直接在 Weblate 網站上改的也會列出。
+    沒問題就按「已看過」；要調整就修改後按儲存（Ctrl+Enter），再到「上傳」頁送出。</p>
+  <p class="hint">共 <b>{{ items | length }}</b> 條。
+    {% if items %}<button hx-post="/external/ack-all" hx-confirm="將全部 {{ items | length }} 條標為已看過？">全部標為已看過</button>{% endif %}</p>
+  {% if not items %}<p class="empty">沒有新的外部翻譯。</p>{% endif %}
+  {% for it in items %}{% with %}{% set p, value, old, hints, issues, saved, error = it.p, it.value, it.old, it.hints, it.issues, it.saved, it.error %}{% set need, state_label, pending, ext = it.need, it.state_label, it.pending, it.ext %}{% include "_translate_item.html" %}{% endwith %}{% endfor %}
+</div>
+{% endblock %}
