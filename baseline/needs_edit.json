@@ -1,1 +1,12 @@
-{}
+{
+  "admin-ui": {
+    "accountLinkingOnlyHelp": {
+      "state": 11,
+      "previous_source": ""
+    },
+    "uuidLdapAttributeHelp": {
+      "state": 11,
+      "previous_source": "Name of the LDAP attribute, which is used as a unique object identifier (UUID) for objects in LDAP. For many LDAP server vendors, it is 'entryUUID'; however some are different. For example, for Active directory it should be 'objectGUID'. If your LDAP server does not support the notion of UUID, you can use any other attribute that is supposed to be unique among LDAP users in tree. For example 'uid' or 'entryDN'."
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "admin-ui": {
+    "closeAlert": {
+      "old": "",
+      "new": "關閉警示：{{message}}",
+      "author": "",
+      "pulled": "2026-12-22"
+    },
+    "oid4vpAddCredentialSetOption": {
+      "old": "",
+      "new": "新增選項",
+      "author": "",
+      "pulled": "2026-12-22"
+    },
+    "oid4vpCredentialSetOption": {
+      "old": "",
+      "new": "選項 {{index}}",
+      "author": "",
+      "pulled": "2026-12-22"
+    },
+    "oid4vpCredentialSetOptionHelp": {
+      "old": "",
+      "new": "錢包所出示的憑證，共同滿足此條件集合。",
+      "author": "",
+      "pulled": "2026-12-22"
+    },
+    "oid4vpCredentialSetRequired": {
+      "old": "",
+      "new": "必填",
+      "author": "",
+      "pulled": "2026-12-22"
+    },
+    "oid4vpCredentialSetRequiredHelp": {
+      "old": "",
+      "new": "該錢包必須提供每個必選集合中的一項選項。若其持有相關憑證，則可提供任選集合中的一項選項。",
+      "author": "",
+      "pulled": "2026-12-22"
+    },
+    "oid4vpNoRequiredCredentialSet": {
+      "old": "",
+      "new": "必須至少指定一組憑證。",
+      "author": "",
+      "pulled": "2026-12-22"
+    },
+    "oid4vpPrincipal": {
+      "old": "",
+      "new": "主體",
+      "author": "",
+      "pulled": "2026-12-22"
+    },
+    "oid4vpPrincipalClaim": {
+      "old": "",
+      "new": "主體 claim",
+      "author": "",
+      "pulled": "2026-12-22"
+    },
+    "oid4vpPrincipalClaimHelp": {
+      "old": "",
+      "new": "主要憑證中該聲明所對應的路徑，例如 personal_administrative_number 或 address.locality。",
+      "author": "",
+      "pulled": "2026-12-22"
+    },
+    "oid4vpPrincipalCredential": {
+      "old": "",
+      "new": "主體認證",
+      "author": "",
+      "pulled": "2026-12-22"
+    },
+    "oid4vpPrincipalCredentialHelp": {
+      "old": "",
+      "new": "包含主體聲明的憑證。",
+      "author": "",
+      "pulled": "2026-12-22"
+    },
+    "oid4vpPrincipalHelp": {
+      "old": "",
+      "new": "用於識別使用者的聲明。其憑證必須屬於至少一個必備憑證集中的每個選項。使用者是透過該憑證的呈現類型與聲明相互關聯的，因此每種類型皆連結其自身的身分。",
+      "author": "",
+      "pulled": "2026-12-22"
+    },
+    "oid4vpRemoveCredentialSetOption": {
+      "old": "",
+      "new": "移除選項",
+      "author": "",
+      "pulled": "2026-12-22"
+    },
+    "storeTokenInSessionHelp": {
+      "old": "驗證使用者後，權杖會儲存在使用者工作階段中。內部對外部的權杖交換 V1 需要此設定，身分代理 API V2 也可以用它從目前關聯的工作階段取得權杖。",
+      "new": "驗證使用者後，權杖會儲存在使用者工作階段中。身分代理 API V2 可以從此工作階段取得權杖。",
+      "author": "",
+      "pulled": "2026-12-22"
+    },
+    "theme.keycloak.v3.admin.description": {
+      "old": "",
+      "new": "更簡潔、更現代，v3 支援自動切換淺色／深色模式。（管理介面預設）",
+      "author": "",
+      "pulled": "2026-12-22"
+    }
+  }
+}
