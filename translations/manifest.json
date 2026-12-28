@@ -4,10 +4,10 @@
       "name": "Account UI",
       "filemask": "js/apps/account-ui/maven-resources-community/theme/keycloak.v4/account/messages/messages_*.properties",
       "repo_file": "js/apps/account-ui/maven-resources-community/theme/keycloak.v4/account/messages/messages_zh_Hant.properties",
-      "translated_percent": 99.6,
-      "translated": 257,
+      "translated_percent": 100.0,
+      "translated": 258,
       "total": 258,
-      "last_change": "2026-12-18T19:52:03.619531+01:00",
+      "last_change": "2026-12-27T22:59:25.503807+01:00",
       "url": "https://hosted.weblate.org/translate/keycloak/account-ui/zh_Hant/"
     },
     "theme-baseemail": {
@@ -24,20 +24,20 @@
       "name": "Base Login theme",
       "filemask": "themes/src/main/resources-community/theme/base/login/messages/messages_*.properties",
       "repo_file": "themes/src/main/resources-community/theme/base/login/messages/messages_zh_Hant.properties",
-      "translated_percent": 99.6,
-      "translated": 537,
+      "translated_percent": 100.0,
+      "translated": 539,
       "total": 539,
-      "last_change": "2026-12-18T19:52:19.792211+01:00",
+      "last_change": "2026-12-27T22:59:23.253803+01:00",
       "url": "https://hosted.weblate.org/translate/keycloak/theme-baselogin/zh_Hant/"
     },
     "theme-baseaccount": {
       "name": "Account backend",
       "filemask": "themes/src/main/resources-community/theme/base/account/messages/messages_*.properties",
       "repo_file": "themes/src/main/resources-community/theme/base/account/messages/messages_zh_Hant.properties",
-      "translated_percent": 99.7,
-      "translated": 379,
+      "translated_percent": 100.0,
+      "translated": 380,
       "total": 380,
-      "last_change": "2026-12-18T19:52:35.725285+01:00",
+      "last_change": "2026-12-27T22:59:24.368904+01:00",
       "url": "https://hosted.weblate.org/translate/keycloak/theme-baseaccount/zh_Hant/"
     },
     "theme-baseadmin": {
@@ -54,12 +54,12 @@
       "name": "Admin UI",
       "filemask": "js/apps/admin-ui/maven-resources-community/theme/keycloak.v3/admin/messages/messages_*.properties",
       "repo_file": "js/apps/admin-ui/maven-resources-community/theme/keycloak.v3/admin/messages/messages_zh_Hant.properties",
-      "translated_percent": 99.5,
-      "translated": 4291,
+      "translated_percent": 100.0,
+      "translated": 4311,
       "total": 4311,
-      "last_change": "2026-12-22T12:33:04.847344+01:00",
+      "last_change": "2026-12-27T22:56:15.158911+01:00",
       "url": "https://hosted.weblate.org/translate/keycloak/admin-ui/zh_Hant/"
     }
   },
-  "pulled_at": "2026-12-22T16:50:24+00:00"
+  "pulled_at": "2026-12-28T02:34:52+00:00"
 }
