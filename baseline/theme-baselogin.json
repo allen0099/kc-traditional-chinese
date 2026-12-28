@@ -208,7 +208,7 @@
 "identityProviderAlreadyLinkedMessage": "{0} 回傳的聯合身分已連結至其他使用者。",
 "identityProviderAlreadyLinkedToCurrentUserMessage": "帳號已連結至身分提供者 {0}。",
 "identityProviderAuthenticationFailedMessage": "驗證失敗。無法透過身分提供者完成驗證。",
-"identityProviderInvalidNameIDPolicyMessage": "身分識別提供者無法符合所要求的 NameID 政策格式。",
+"identityProviderInvalidNameIDPolicyMessage": "身分提供者無法符合所要求的 NameID 政策格式。",
 "identityProviderInvalidResponseMessage": "身分提供者的回應無效。",
 "identityProviderInvalidSignatureMessage": "身分提供者的回應簽章無效。",
 "identityProviderLinkConfirmedAlreadyMessage": "您的帳號與 {0} 帳號 {1} 的連結已確認過了。",

@@ -36,6 +36,7 @@
 "error-invalid-uri-fragment": "無效的 URL 片段。",
 "error-invalid-uri-scheme": "無效的 URL 協定。",
 "error-invalid-value": "無效的值。",
+"error-non-ascii-email": "地址必須僅包含 ASCII 字元。",
 "error-non-ascii-local-part-email": "電子郵件地址 @ 前的部分只能包含 ASCII 字元。",
 "error-number-out-of-range": "屬性 {0} 必須是介於 {1} 和 {2} 之間的數字。",
 "error-number-out-of-range-too-big": "屬性 {0} 的值不可大於 {2}。",

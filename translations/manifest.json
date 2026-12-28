@@ -27,7 +27,7 @@
       "translated_percent": 100.0,
       "translated": 539,
       "total": 539,
-      "last_change": "2026-12-27T22:59:23.253803+01:00",
+      "last_change": "2026-12-28T03:47:32.703728+01:00",
       "url": "https://hosted.weblate.org/translate/keycloak/theme-baselogin/zh_Hant/"
     },
     "theme-baseaccount": {
@@ -44,10 +44,10 @@
       "name": "Admin backend",
       "filemask": "themes/src/main/resources-community/theme/base/admin/messages/messages_*.properties",
       "repo_file": "themes/src/main/resources-community/theme/base/admin/messages/messages_zh_Hant.properties",
-      "translated_percent": 99.2,
-      "translated": 125,
+      "translated_percent": 100.0,
+      "translated": 126,
       "total": 126,
-      "last_change": "2026-12-18T19:52:25.747653+01:00",
+      "last_change": "2026-12-28T03:56:07.439532+01:00",
       "url": "https://hosted.weblate.org/translate/keycloak/theme-baseadmin/zh_Hant/"
     },
     "admin-ui": {
@@ -57,9 +57,9 @@
       "translated_percent": 100.0,
       "translated": 4311,
       "total": 4311,
-      "last_change": "2026-12-27T22:56:15.158911+01:00",
+      "last_change": "2026-12-28T03:57:42.837440+01:00",
       "url": "https://hosted.weblate.org/translate/keycloak/admin-ui/zh_Hant/"
     }
   },
-  "pulled_at": "2026-12-28T02:34:52+00:00"
+  "pulled_at": "2026-12-28T02:58:55+00:00"
 }
